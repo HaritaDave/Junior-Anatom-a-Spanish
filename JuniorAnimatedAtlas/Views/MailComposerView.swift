@@ -19,7 +19,7 @@ struct MailComposerView: UIViewControllerRepresentable {
         let composer = MFMailComposeViewController()
         composer.setToRecipients(ccRecipients)
         composer.mailComposeDelegate = context.coordinator
-        composer.setSubject("Junior Animated Atlas - Enquiry")
+        composer.setSubject("\(AppConfig.appName) - Enquiry")
         return composer
     }
 

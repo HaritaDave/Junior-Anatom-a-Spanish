@@ -37,7 +37,19 @@ struct CourseRecord: Decodable {
     let courseVideo: String
     let quiz: String
     let courseID: String
+
+    enum CodingKeys: String, CodingKey {
+        case courseVideoID
+        case courseTitle
+        case courseImage
+        case courseDescription
+        case courseVideo
+//        case quiz = "transcript"
+        case quiz
+        case courseID
+    }
 }
+
 
 enum ManifestError: LocalizedError {
     case missingParentCourse

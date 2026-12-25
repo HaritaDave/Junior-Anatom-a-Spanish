@@ -81,7 +81,7 @@ struct CourseDetailView: View {
                     }
                 )
 
-                FocusTitleView(title: "Junior Animated Atlas")
+                FocusTitleView(title: AppConfig.appName)
 
                 ScrollView {
                     VStack(spacing: 32) {
@@ -288,10 +288,10 @@ struct CourseDetailView: View {
 
         } label: {
 
-            Label("Preview Video", systemImage: "play.circle.fill")
+            Label(AppConfig.btnPreviewVideo, systemImage: "play.circle.fill")
                 .font(.system(size: 18, weight: .bold))
                 .foregroundColor(.white)
-                .frame(minWidth: 220, minHeight: 62)
+                .frame(minWidth: 230, minHeight: 62)
                 .background(Color.appTeal)
                 .clipShape(Capsule())
                 .shadow(
@@ -314,7 +314,7 @@ struct CourseDetailView: View {
             }
         } label: {
             Label {
-                Text(isDownloadingHTML ? "Downloading content..." : "Buy Content")
+                Text(isDownloadingHTML ? "\(AppConfig.downloadingMessage)..." : AppConfig.btnBuy)
             } icon: {
                 if isDownloadingHTML {
                     ProgressView()
@@ -420,10 +420,10 @@ struct CourseDetailView: View {
 
                 Text(
                     isDownloadingVideo
-                        ? "Downloading..."
+                        ? "\(AppConfig.downloadingMessage)..."
                         : isVideoDownloaded
-                            ? "Play video"
-                            : "Download video"
+                    ? AppConfig.btnPlayVideo
+                    : AppConfig.btnDownloadVideo // "Download video"
                 )
             }
             .font(.system(size: 18, weight: .bold))
@@ -468,7 +468,7 @@ struct CourseDetailView: View {
 
                 Text(
                     isDownloadingHTML
-                    ? "Downloading quiz..." : "Take a test"
+                    ? "\(AppConfig.downloadingMessage) \(AppConfig.btnTakeTest)..." : AppConfig.btnTakeTest //"Take a test"
 //                        : isHTMLDownloaded
 //                            ? "Take a test"
 //                            : "Download quiz"

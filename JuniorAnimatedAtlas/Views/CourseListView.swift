@@ -61,7 +61,7 @@ struct CourseListView: View {
     private var downloadBanner: some View {
         VStack(alignment: .leading, spacing: 12) {
 
-            Text("Downloading Content")
+            Text("\(AppConfig.downloadingMessage)")
                 .font(.system(size: 15, weight: .bold))
                 .foregroundColor(.white)
 
@@ -69,7 +69,7 @@ struct CourseListView: View {
 
                 HStack(spacing: 8) {
 
-                    Text("Downloading \(download.title)")
+                    Text("\(AppConfig.downloadingMessage) \(download.title)")
                         .font(.system(size: 12, weight: .medium))
                         .foregroundColor(.white.opacity(0.95))
                         .lineLimit(1)
@@ -234,7 +234,7 @@ struct CourseListView: View {
     }
 
     private var titleBar: some View {
-        FocusTitleView(title: "Junior Animated Atlas")
+        FocusTitleView(title: AppConfig.appName)
     }
 
     private func columnCount(for width: CGFloat) -> Int {

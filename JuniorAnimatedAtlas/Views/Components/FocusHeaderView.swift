@@ -62,13 +62,13 @@ struct FocusHeaderView: View {
                         Button {
                             onPrivacyPolicy?()
                         } label: {
-                            Label("Privacy Policy", systemImage: "hand.raised")
+                            Label("\(AppConfig.btnPrivacyPolicy)", systemImage: "hand.raised")
                         }
 
                         Button {
                             onReachUs?()
                         } label: {
-                            Label("Reach us", systemImage: "envelope")
+                            Label(AppConfig.btnReachUs, systemImage: "envelope")
                         }
                     } label: {
                         Image(systemName: "ellipsis")
@@ -95,7 +95,7 @@ struct FocusHeaderView: View {
                 } label: {
                     HStack(spacing: 8) {
                         Label {
-                            Text(isBuyingAll ? "Processing..." : "Buy All")
+                            Text(isBuyingAll ? "Processing..." : AppConfig.btnBuyAll)
                         } icon: {
                             if isBuyingAll {
                                 ProgressView()

@@ -8,6 +8,10 @@
 
 import Foundation
 import Combine
+import AWSClientRuntime
+import SmithyHTTPAPI
+internal import ClientRuntime
+import Smithy
 
 /// Identifies the type of course asset handled by download operations.
 enum DownloadAsset: Equatable {
@@ -159,17 +163,19 @@ final class AppState: ObservableObject {
 
             isLoading = false
 
-        } catch {
-            let nsError = error as NSError
-
-            print("❌ Download failed")
-            print("Domain:", nsError.domain)
-            print("Code:", nsError.code)
-            print("Description:", nsError.localizedDescription)
-            print("Details:", nsError.userInfo)
+        } catch let error as AWSServiceError {
+            print("AWS Error Code: \(error.errorCode ?? "None")")
+            print("Message: \(error.message ?? "None")")
             
-            errorMessage = error.localizedDescription
-            isLoading = false
+            if let httpError = error as? HTTPError {
+                print("HTTP Status Code: \(httpError.httpResponse.statusCode)")
+                if let data = try? await httpError.httpResponse.body.readData(),
+                   let bodyString = String(data: data, encoding: .utf8) {
+                    print("Raw Response Body: \(bodyString)")
+                }
+            }
+        } catch {
+            print("Other Error: \(error)")
         }
     }
 
@@ -394,7 +400,7 @@ final class AppState: ObservableObject {
                 }
 
                 showStatusMessage(
-                    "Course purchased successfully.",
+                    AppConfig.purchaseSuccessMessage,//"Course purchased successfully.",
                     for: courseID
                 )
 
