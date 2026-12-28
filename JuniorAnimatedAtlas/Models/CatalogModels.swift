@@ -44,8 +44,8 @@ struct CourseRecord: Decodable {
         case courseImage
         case courseDescription
         case courseVideo
-//        case quiz = "transcript"
-        case quiz
+        case quiz = "transcript"
+//        case quiz
         case courseID
     }
 }

@@ -28,7 +28,8 @@ struct HTMLTestScreen: View {
             )
 
             // Quiz title
-            FocusTitleView(title: "Quiz - \(title)")
+//            FocusTitleView(title: "Quiz - \(title)")
+            FocusTitleView(title: "\(title)")
 
             // HTML quiz content
             LocalHTMLWebView(htmlURL: htmlURL)

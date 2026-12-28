@@ -731,11 +731,13 @@ final class AppState: ObservableObject {
 
         switch asset {
         case .html:
-            objectKey = course.quizObjectKey
+            objectKey = "prod/" + course.quizObjectKey
+//            objectKey = course.quizObjectKey
             assetName = "Quiz"
 
         case .video:
-            objectKey = course.videoObjectKey
+            objectKey = "prod/" + course.videoObjectKey
+//            objectKey = course.videoObjectKey
             assetName = "Video"
         }
 

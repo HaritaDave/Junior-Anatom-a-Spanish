@@ -38,7 +38,8 @@ enum AppConfig {
 
       
     // Database
-//        static let databaseObjectKey = "prod/jaa-spanish/jaa-spanish.json" //dev
-    static let databaseObjectKey = "prod/jaa-eng/jaa-eng-ios.json" // prod
+  static let databaseObjectKey = "prod/jaa-spanish/jaa-spanish.json" //dev
+//   static let databaseObjectKey = "prod/jaa-spanish/jaa-spanish-1.json"
+//    static let databaseObjectKey = "prod/jaa-eng/jaa-eng-ios.json" // prod
     static let databaseFileName = "database.json"
 }
