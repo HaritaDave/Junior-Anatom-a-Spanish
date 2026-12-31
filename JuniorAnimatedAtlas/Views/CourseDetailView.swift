@@ -8,6 +8,7 @@
 import SwiftUI
 import AVKit
 import MessageUI
+import UIKit
 
 struct CourseDetailView: View {
 
@@ -20,6 +21,8 @@ struct CourseDetailView: View {
     @State private var showVideoPlayer = false
     @State private var showHTMLTest = false
     @State private var showPreviewVideo = false
+    
+    @State private var showScreenRecordingAlert = false
     
     private var imageAssetName: String {
         let baseName = URL(fileURLWithPath: course.courseImage)
@@ -52,6 +55,47 @@ struct CourseDetailView: View {
 
     private var isDownloadingHTML: Bool {
         appState.isDownloading(course.courseID, asset: .html)
+    }
+    
+    private var screenRecordingAlert: some View {
+        ZStack {
+            Color.black.opacity(0.55)
+                .ignoresSafeArea()
+
+            VStack(spacing: 16) {
+                Image(systemName: "record.circle")
+                    .font(.system(size: 42))
+                    .foregroundColor(.red)
+
+                Text("Screen Recording Detected")
+                    .font(.headline)
+                    .foregroundColor(.white)
+
+                Text("Screen recording is not allowed while watching this video.")
+                    .font(.system(size: 14))
+                    .foregroundColor(.gray)
+                    .multilineTextAlignment(.center)
+
+                Button {
+                    showScreenRecordingAlert = false
+                } label: {
+                    Text("OK")
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundColor(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 12)
+                        .background(Color.red)
+                        .clipShape(Capsule())
+                }
+                .padding(.top, 8)
+            }
+            .padding(24)
+            .frame(maxWidth: 300)
+            .background(Color.black)
+            .clipShape(RoundedRectangle(cornerRadius: 22))
+        }
+        .transition(.opacity)
+        .zIndex(100)
     }
 
     var body: some View {
@@ -114,6 +158,12 @@ struct CourseDetailView: View {
             .background(Color.appBackground.ignoresSafeArea())
         }
         .navigationBarHidden(true)
+        //Warning ovrelay for screen recording on
+        .overlay {
+            if showScreenRecordingAlert {
+                screenRecordingAlert
+            }
+        }
 
         // Video player
         .fullScreenCover(isPresented: $showVideoPlayer) {
@@ -284,8 +334,11 @@ struct CourseDetailView: View {
                 return
             }
 
-            showPreviewVideo = true
-
+            if UIScreen.main.isCaptured {
+                showScreenRecordingAlert = true
+            } else {
+                showPreviewVideo = true
+            }
         } label: {
 
             Label(AppConfig.btnPreviewVideo, systemImage: "play.circle.fill")
@@ -398,12 +451,16 @@ struct CourseDetailView: View {
     private var videoButton: some View {
         Button {
             if isVideoDownloaded {
-                showVideoPlayer = true
-            } else {
-                Task {
-                    await appState.downloadVideo(course)
+                    if UIScreen.main.isCaptured {
+                        showScreenRecordingAlert = true
+                    } else {
+                        showVideoPlayer = true
+                    }
+                } else {
+                    Task {
+                        await appState.downloadVideo(course)
+                    }
                 }
-            }
         } label: {
             HStack(spacing: 10) {
 

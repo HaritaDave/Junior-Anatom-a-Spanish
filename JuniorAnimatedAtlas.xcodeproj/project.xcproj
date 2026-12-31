@@ -99,7 +99,7 @@
         "MACOSX_DEPLOYMENT_TARGET": "11",
         "MARKETING_VERSION[config=Debug]": "2.0",
         "MARKETING_VERSION[config=Release]": "2.0",
-        "MARKETING_VERSION[config=Release][sdk=iphoneos*]": "2.0",
+        "MARKETING_VERSION[config=Release][sdk=iphoneos*]": "2.1",
         "MARKETING_VERSION[config=Release][sdk=macosx*]": "1.0",
         "PRODUCT_BUNDLE_IDENTIFIER": "com.focusmedica.jaa.spanish",
         "PRODUCT_NAME": "$(TARGET_NAME)",
